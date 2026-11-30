@@ -8,11 +8,12 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.EnableScheduling;
+import ru.pleshkova.infrastructure.configuration.properties.RestProperties;
 
 import javax.sql.DataSource;
 
 @Configuration
-@EnableConfigurationProperties
+@EnableConfigurationProperties(RestProperties.class)
 @EnableScheduling
 @EnableSchedulerLock(defaultLockAtMostFor = "60m", defaultLockAtLeastFor = "5m")
 public class ApplicationConfiguration {

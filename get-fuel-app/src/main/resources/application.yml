@@ -26,8 +26,13 @@ job:
   some-job:
     enabled: ${SOME_JOB_ENABLED:false}
     cron: ${SOME_JOB_CRON}
+  update-model-job:
+    enabled: ${MODEL_JOB_ENABLED:false}
+    cron: ${MODEL_JOB_CRON}
 
 rest:
+  model-api:
+    url: https://vpic.nhtsa.dot.gov
   url:
   connectTimeout: 5000
   readTimeout: 5000

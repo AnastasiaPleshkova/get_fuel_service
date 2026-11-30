@@ -20,7 +20,8 @@ public class GetFuelRestController {
     }
 
     @GetMapping("/v1/api/fuel")
-    public ResponseEntity<RestResponse> createFuel(@RequestParam(required = false) String litres, @RequestParam(required = false) String mileage) {
+    public ResponseEntity<RestResponse> createFuel(@RequestParam(required = false) String litres,
+                                                   @RequestParam(required = false) String mileage) {
         final var response = service.sendFuel(new FuelCreateRequest(litres, mileage));
         return ResponseEntity.ok(response);
     }

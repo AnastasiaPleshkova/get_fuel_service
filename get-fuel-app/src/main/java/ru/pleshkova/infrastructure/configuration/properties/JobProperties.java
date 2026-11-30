@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 public class JobProperties {
 
     private Parameters someJob;
+    private Parameters updateModelJob;
 
     @Data
     public static class Parameters {
