@@ -2,10 +2,10 @@ syntax = "proto3";
 
 package get_fuel_service.api.service;
 
-import "api/request/VehicleRequest.proto";
-import "api/request/FuelRequest.proto";
-import "api/response/FuelResponse.proto";
-import "api/response/VehicleResponse.proto";
+import "request/VehicleRequest.proto";
+import "request/FuelRequest.proto";
+import "response/FuelResponse.proto";
+import "response/VehicleResponse.proto";
 
 service FuelService {
 

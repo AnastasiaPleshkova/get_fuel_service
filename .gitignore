@@ -33,3 +33,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+/zoo
+/broker
+.mvn
+.mvn/wrapper
+mvnw
+mvnw.cmd

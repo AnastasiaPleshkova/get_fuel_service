@@ -7,8 +7,8 @@ import com.google.rpc.Status;
 import io.grpc.StatusRuntimeException;
 import io.grpc.protobuf.StatusProto;
 import lombok.extern.slf4j.Slf4j;
-import net.devh.boot.grpc.server.advice.GrpcAdvice;
-import net.devh.boot.grpc.server.advice.GrpcExceptionHandler;
+import org.springframework.grpc.server.advice.GrpcAdvice;
+import org.springframework.grpc.server.advice.GrpcExceptionHandler;
 import ru.pleshkova.business.errors.EntityNotFoundException;
 
 import java.util.Arrays;
@@ -19,11 +19,12 @@ public class GrpcExceptionAdvice {
 
     @GrpcExceptionHandler(RuntimeException.class)
     public StatusRuntimeException handleException(final RuntimeException exception) {
+        String message = exception.getMessage() != null ? exception.getMessage() : exception.getClass().getSimpleName();
         Status status = Status.newBuilder()
                 .setCode(Code.UNKNOWN_VALUE)
-                .setMessage(exception.getMessage())
+                .setMessage(message)
                 .addDetails(Any.pack(DebugInfo.newBuilder()
-                        .setDetail(exception.getMessage())
+                        .setDetail(message)
                         .addAllStackEntries(Arrays.stream(exception.getStackTrace())
                                 .map(StackTraceElement::toString)
                                 .toList())
@@ -42,11 +43,12 @@ public class GrpcExceptionAdvice {
 
     @GrpcExceptionHandler(EntityNotFoundException.class)
     public StatusRuntimeException handleException(final EntityNotFoundException exception) {
+        String message = exception.getMessage() != null ? exception.getMessage() : exception.getClass().getSimpleName();
         Status status = Status.newBuilder()
                 .setCode(exception.getCode())
-                .setMessage(exception.getMessage())
+                .setMessage(message)
                 .addDetails(Any.pack(DebugInfo.newBuilder()
-                        .setDetail(exception.getMessage())
+                        .setDetail(message)
                         .addAllStackEntries(Arrays.stream(exception.getStackTrace())
                                 .map(StackTraceElement::toString)
                                 .toList())

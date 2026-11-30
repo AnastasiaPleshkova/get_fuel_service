@@ -6,14 +6,15 @@ import get_fuel_service.api.response.FuelResponse;
 import get_fuel_service.api.response.VehicleResponse;
 import get_fuel_service.api.service.FuelServiceGrpc;
 import io.grpc.stub.StreamObserver;
+import ru.pleshkova.infrastructure.grpc.ProtoValidationInterceptor;
 import lombok.RequiredArgsConstructor;
-import net.devh.boot.grpc.server.service.GrpcService;
+import org.springframework.grpc.server.service.GrpcService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import ru.pleshkova.business.service.FuelService;
 import ru.pleshkova.business.service.VehicleService;
 import ru.pleshkova.infrastructure.grpc.GrpcExecutor;
 
-@GrpcService
+@GrpcService(interceptors = ProtoValidationInterceptor.class)
 @RequiredArgsConstructor
 public class FuelGrpcService extends FuelServiceGrpc.FuelServiceImplBase {
 

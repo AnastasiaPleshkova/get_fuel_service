@@ -25,9 +25,6 @@ public class WebSecurityConfiguration {
         httpSecurity.csrf(csrf -> csrf.ignoringRequestMatchers("/v1/api"))
                 .authorizeHttpRequests(auth -> auth.anyRequest().permitAll());
         return httpSecurity.build();
-
-//        return httpSecurity.authorizeHttpRequests(authHttRequests -> authHttRequests.anyRequest().permitAll())
-//                .build();
     }
 
     @Bean

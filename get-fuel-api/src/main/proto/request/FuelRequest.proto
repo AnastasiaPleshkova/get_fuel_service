@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package get_fuel_service.api.request;
+
+import "google/protobuf/timestamp.proto";
+import "buf/validate/validate.proto";
+
+message CreateFuelRequest {
+  string vehicleInternalId = 1 [(buf.validate.field).string.uuid = true];
+  float litres = 2 [(buf.validate.field).float = {gte:0.001}];
+  google.protobuf.Timestamp createdTime = 3;
+  string consumptionByCar = 4;
+  float mileage = 5 [(buf.validate.field).float = {gte:0.001}];
+}
+
+message GetFuelRequest {
+  oneof fuel_identifier {
+    string vehicleInternalId = 1 [(buf.validate.field).string.uuid = true];
+    string fuelInternalId = 2 [(buf.validate.field).string.uuid = true];
+  }
+  google.protobuf.Timestamp startTime = 3;
+  google.protobuf.Timestamp endTime = 4;
+}

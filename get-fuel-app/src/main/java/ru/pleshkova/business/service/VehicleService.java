@@ -2,7 +2,6 @@ package ru.pleshkova.business.service;
 
 import get_fuel_service.api.request.VehicleRequest;
 import get_fuel_service.api.response.VehicleResponse;
-import io.micrometer.common.util.StringUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ru.pleshkova.business.mapper.VehicleMapper;
@@ -21,9 +20,6 @@ public class VehicleService {
     private final VehicleMapper vehicleMapper;
 
     public VehicleResponse.CreateVehicleResponse createVehicle(VehicleRequest.CreateVehicleRequest request) {
-        if (StringUtils.isEmpty(request.getVin())) {
-            throw new RuntimeException();
-        }
         final Vehicle saved = vehicleRepository.save(vehicleMapper.mapToVehicleEntity(request));
 
         return VehicleResponse.CreateVehicleResponse.newBuilder()

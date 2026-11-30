@@ -17,7 +17,7 @@ public class RestConfiguration {
     @Bean
     RestTemplate restTemplate() {
         final HttpComponentsClientHttpRequestFactory requestFactory = new HttpComponentsClientHttpRequestFactory();
-        requestFactory.setConnectTimeout(restProperties.getConnectTimeout());
+//        requestFactory.setConnectTimeout(restProperties.getConnectTimeout());
         requestFactory.setReadTimeout(restProperties.getReadTimeout());
         return new RestTemplate(requestFactory);
     }
