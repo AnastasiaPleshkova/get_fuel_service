@@ -29,6 +29,8 @@ job:
   update-model-job:
     enabled: ${MODEL_JOB_ENABLED:false}
     cron: ${MODEL_JOB_CRON}
+  update-country-job:
+    enabled: ${COUNTRY_JOB_ENABLED:true}
 
 rest:
   model-api:

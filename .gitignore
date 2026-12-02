@@ -40,3 +40,5 @@ build/
 .mvn/wrapper
 mvnw
 mvnw.cmd
+
+get-fuel-app/src/main/resources/application-local.properties

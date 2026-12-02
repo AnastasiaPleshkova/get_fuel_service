@@ -93,4 +93,124 @@
         </createTable>
     </changeSet>
 
+    <changeSet id="5_create_table_country" author="pleshkova">
+        <createTable tableName="country">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+
+            <column name="name" type="VARCHAR" remarks="Наименование"/>
+            <column name="full_name" type="VARCHAR" remarks="Полное наименование"/>
+            <column name="eng_name" type="VARCHAR" remarks="Наименование на английском"/>
+            <column name="alfa_2" type="VARCHAR" remarks="Код alfa2"/>
+            <column name="alfa_3" type="VARCHAR" remarks="Код alfa3"/>
+            <column name="iso" type="VARCHAR" remarks="Код ISO"/>
+
+            <column name="internal_id" type="UUID" defaultValueComputed="gen_random_uuid()"
+                    remarks="Уникальный внутренний ID">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="created_date" remarks="Дата создания" type="timestamp(6)"
+                    defaultValueComputed="TIMEZONE('UTC+3', NOW())">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_date" remarks="Дата обновления" type="timestamp(6)"
+                    defaultValueComputed="TIMEZONE('UTC+3', NOW())">
+                <constraints nullable="false"/>
+            </column>
+            <column name="vstamp" remarks="Версия" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="6_create_table_car_maker" author="pleshkova">
+        <createTable tableName="car_maker">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+
+            <column name="ru_name" type="VARCHAR" remarks="Имя марки авто кириллицей"/>
+            <column name="eng_name" type="VARCHAR" remarks="Имя марки авто латиницей"/>
+            <column name="git_id" type="VARCHAR" remarks="Строковый идентификатор из источника git"/>
+            <column name="git_numeric_id" type="bigint" remarks="Числовой идентификатор из источника git"/>
+
+            <column name="country_id" type="BIGINT">
+                <constraints referencedTableName="country"
+                             referencedColumnNames="id"
+                             nullable="false"
+                             foreignKeyName="fk_country_id_car_maker"/>
+            </column>
+
+            <column name="internal_id" type="UUID" defaultValueComputed="gen_random_uuid()"
+                    remarks="Уникальный внутренний ID">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="created_date" remarks="Дата создания" type="timestamp(6)"
+                    defaultValueComputed="TIMEZONE('UTC+3', NOW())">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_date" remarks="Дата обновления" type="timestamp(6)"
+                    defaultValueComputed="TIMEZONE('UTC+3', NOW())">
+                <constraints nullable="false"/>
+            </column>
+            <column name="vstamp" remarks="Версия" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="7_create_table_car_model" author="pleshkova">
+        <createTable tableName="car_model">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+
+            <column name="ru_name" type="VARCHAR" remarks="Имя модели авто кириллицей"/>
+            <column name="eng_name" type="VARCHAR" remarks="Имя модели авто латиницей"/>
+            <column name="git_id" type="VARCHAR" remarks="Строковый идентификатор из источника git"/>
+
+            <column name="car_maker_id" type="BIGINT">
+                <constraints referencedTableName="car_maker"
+                             referencedColumnNames="id"
+                             nullable="false"
+                             foreignKeyName="fk_car_maker_car_model"/>
+            </column>
+
+            <column name="internal_id" type="UUID" defaultValueComputed="gen_random_uuid()"
+                    remarks="Уникальный внутренний ID">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="created_date" remarks="Дата создания" type="timestamp(6)"
+                    defaultValueComputed="TIMEZONE('UTC+3', NOW())">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_date" remarks="Дата обновления" type="timestamp(6)"
+                    defaultValueComputed="TIMEZONE('UTC+3', NOW())">
+                <constraints nullable="false"/>
+            </column>
+            <column name="vstamp" remarks="Версия" type="int" defaultValueNumeric="0">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+<!--    <changeSet id="8_create_index_car_maker" author="pleshkova">-->
+<!--        <createIndex indexName="idx_ru_name" tableName="car_maker" unique="false">-->
+<!--            <column name="ru_name"/>-->
+<!--        </createIndex>-->
+<!--        <createIndex indexName="idx_eng_name" tableName="car_maker" unique="false">-->
+<!--            <column name="eng_name"/>-->
+<!--        </createIndex>-->
+<!--    </changeSet>-->
+
+<!--    <changeSet id="9_create_index_car_model" author="pleshkova">-->
+<!--        <createIndex indexName="idx_ru_name" tableName="car_model" unique="false">-->
+<!--            <column name="ru_name"/>-->
+<!--        </createIndex>-->
+<!--        <createIndex indexName="idx_eng_name" tableName="car_model" unique="false">-->
+<!--            <column name="eng_name"/>-->
+<!--        </createIndex>-->
+<!--    </changeSet>-->
+
 </databaseChangeLog>
